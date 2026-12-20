@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" id="meta-theme-color" content="#ffffff">
+<meta name="theme-color" id="meta-theme-color" content="#4338ca">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PDF Studio">
 <link rel="manifest" href="manifest.json">
-<script>try{if(localStorage.getItem('pdfstudio-theme')==='dark'){document.documentElement.classList.add('dark');document.getElementById('meta-theme-color').setAttribute('content','#0f172a');}}catch(e){}</script>
+<script>try{if(localStorage.getItem('pdfstudio-theme')==='dark'){document.documentElement.classList.add('dark');document.getElementById('meta-theme-color').setAttribute('content','#1e1b4b');}}catch(e){}</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>PDF Studio — Gabung, Pisah, Kompres & Pindai Dokumen</title>
@@ -95,12 +95,30 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
 #app-header.hdr-scrolled{box-shadow:0 8px 24px -10px rgba(15,23,42,.22)}
 .hdr-btn svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .hdr-btn:hover svg{transform:rotate(-12deg) scale(1.08)}
+
+/* ===== v4: header hero ===== */
+.app-hdr{--ok-k:#fff;--pdf-circle-bg:#0b1120;--pdf-circle-ring:rgba(255,255,255,.45);
+  background:radial-gradient(120% 140% at 92% -30%,rgba(255,255,255,.30),transparent 46%),radial-gradient(80% 120% at 0% 130%,rgba(34,211,238,.40),transparent 55%),linear-gradient(135deg,#4338ca 0%,#4f46e5 48%,#2563eb 100%);
+  border-radius:0 0 26px 26px;box-shadow:0 14px 32px -14px rgba(67,56,202,.65);color:#fff}
+.dark .app-hdr{background:radial-gradient(120% 140% at 92% -30%,rgba(129,140,248,.30),transparent 46%),radial-gradient(80% 120% at 0% 130%,rgba(14,165,233,.28),transparent 55%),linear-gradient(135deg,#0b1120 0%,#1e1b4b 55%,#1e3a8a 100%);box-shadow:0 14px 32px -14px rgba(0,0,0,.7)}
+.app-hdr .okus-word,.dark .app-hdr .okus-word{color:#fff}
+.app-hdr .okus-pdf,.dark .app-hdr .okus-pdf{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;font-size:20px;letter-spacing:.01em;text-shadow:0 2px 12px rgba(15,23,42,.25)}
+.app-hdr .okus-stage{width:128px;height:30px}
+.app-hdr .okus-icon-stage{filter:drop-shadow(0 4px 10px rgba(15,23,42,.35))}
+.app-hdr .hdr-ctx,.dark .app-hdr .hdr-ctx{color:#fff;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.25);padding:2px 9px 2px 7px;border-radius:999px;margin-top:5px;font-size:9.5px;width:max-content}
+.app-hdr .hdr-btn,.dark .app-hdr .hdr-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.30);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.app-hdr .hdr-btn:hover{background:rgba(255,255,255,.25)}
+.app-hdr .hdr-nav{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.app-hdr .dtab{color:rgba(255,255,255,.85)}
+.app-hdr .dtab:hover{color:#fff;background:rgba(255,255,255,.12)}
+.app-hdr .dtab.is-active{background:#fff;color:#4338ca!important;box-shadow:0 6px 16px rgba(15,23,42,.25)}
+#app-header.hdr-scrolled{box-shadow:0 16px 36px -12px rgba(67,56,202,.75)}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
-<header id="app-header" style="padding-top: env(safe-area-inset-top, 0px);" class="sticky top-0 z-30 shadow-sm bg-white/95 dark:bg-slate-900/95 glass-panel transition-colors duration-300">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between">
+<header id="app-header" style="padding-top: env(safe-area-inset-top, 0px);" class="app-hdr sticky top-0 z-30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
     <div class="okus-brand play-anim" id="okusBrand">
       <div class="okus-icon-stage">
         <!-- Logo 1: OK (berputar 1x lalu hilang) -->
@@ -164,7 +182,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
         <div class="hdr-ctx" id="hdr-ctx"></div>
       </div>
     </div>
-    <nav class="hidden md:flex p-1 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60">
+    <nav class="hdr-nav hidden md:flex p-1 gap-1 rounded-xl">
       <button onclick="switchMode('merge')" id="tab-merge" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="merge" class="w-4 h-4"></i> Gabung</button>
       <button onclick="switchMode('split')" id="tab-split" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="scissors" class="w-4 h-4"></i> Pisah</button>
       <button onclick="switchMode('compress')" id="tab-compress" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="minimize-2" class="w-4 h-4"></i> Kompres</button>
@@ -172,18 +190,17 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
       <button onclick="switchMode('scan')" id="tab-scan" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="scan-line" class="w-4 h-4"></i> Pindai</button>
     </nav>
     <div class="flex items-center gap-1.5">
-      <button onclick="showPrivacyInfo()" class="hdr-btn hidden min-[400px]:flex" title="Privasi" aria-label="Info privasi"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-500"></i></button>
+      <button onclick="showPrivacyInfo()" class="hdr-btn hidden min-[400px]:flex" title="Privasi" aria-label="Info privasi"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-300"></i></button>
       <button onclick="toggleHistoryDrawer()" class="hdr-btn" title="Riwayat" aria-label="Riwayat">
-        <i data-lucide="history" class="w-5 h-5 text-indigo-500"></i>
-        <span id="history-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold bg-rose-500 text-white rounded-full ring-2 ring-white dark:ring-slate-900">0</span>
+        <i data-lucide="history" class="w-5 h-5 text-white"></i>
+        <span id="history-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold bg-rose-500 text-white rounded-full ring-2 ring-indigo-700">0</span>
       </button>
       <button onclick="toggleTheme()" class="hdr-btn" title="Ganti Tema" aria-label="Ganti Tema">
-        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i><i data-lucide="moon" class="w-5 h-5 block dark:hidden text-slate-600"></i>
+        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-300"></i><i data-lucide="moon" class="w-5 h-5 block dark:hidden text-white"></i>
       </button>
     </div>
   </div>
 
-<div class="hdr-line"></div>
 </header>
 
 <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 md:py-8 md:pb-8">
@@ -913,7 +930,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
   const metaTheme = $('meta-theme-color');
-  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#1e1b4b' : '#4338ca');
   try { localStorage.setItem('pdfstudio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
 }
 

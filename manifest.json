@@ -4,11 +4,11 @@
   "description": "Merge, Split, Compress PDF, Kompres Foto & Scan Dokumen 100% lokal di perangkat Anda.",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "fullscreen",
-  "display_override": ["fullscreen", "standalone"],
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "theme_color": "#4338ca",
   "icons": [
     {
       "src": "icon-192.png",
