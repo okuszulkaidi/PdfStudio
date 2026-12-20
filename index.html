@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" id="meta-theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -66,7 +66,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
-<header style="padding-top: max(env(safe-area-inset-top), 24px);" class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/80 glass-panel">
+<header style="padding-top: env(safe-area-inset-top, 0px);" class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 glass-panel transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
     <div class="okus-brand play-anim" id="okusBrand">
       <div class="okus-icon-stage">
@@ -129,11 +129,11 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
       </div>
     </div>
     <nav class="hidden md:flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60">
-      <button onclick="switchMode('merge')" id="tab-merge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="merge" class="w-4 h-4"></i> Merge PDF</button>
-      <button onclick="switchMode('split')" id="tab-split" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="scissors" class="w-4 h-4"></i> Split PDF</button>
-      <button onclick="switchMode('compress')" id="tab-compress" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="minimize-2" class="w-4 h-4"></i> Compress PDF</button>
-      <button onclick="switchMode('image')" id="tab-image" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="image" class="w-4 h-4"></i> Kompres Foto</button>
-      <button onclick="switchMode('scan')" id="tab-scan" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="scan-line" class="w-4 h-4"></i> Scan</button>
+      <button onclick="switchMode('merge')" id="tab-merge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="merge" class="w-4 h-4"></i> Gabung</button>
+      <button onclick="switchMode('split')" id="tab-split" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="scissors" class="w-4 h-4"></i> Pisah</button>
+      <button onclick="switchMode('compress')" id="tab-compress" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="minimize-2" class="w-4 h-4"></i> Kompres</button>
+      <button onclick="switchMode('image')" id="tab-image" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="image" class="w-4 h-4"></i> Foto</button>
+      <button onclick="switchMode('scan')" id="tab-scan" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="scan-line" class="w-4 h-4"></i> Pindai</button>
     </nav>
     <div class="flex items-center gap-2">
       <button onclick="toggleHistoryDrawer()" class="relative flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
@@ -145,13 +145,13 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
       </button>
     </div>
   </div>
-  <div class="md:hidden px-4 pb-3">
-    <div class="grid grid-cols-5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
-      <button onclick="switchMode('merge')" id="tab-merge-mobile" class="flex items-center justify-center gap-1 py-1.5 rounded-lg text-[11px] font-medium"><i data-lucide="merge" class="w-3.5 h-3.5"></i> Merge</button>
-      <button onclick="switchMode('split')" id="tab-split-mobile" class="flex items-center justify-center gap-1 py-1.5 rounded-lg text-[11px] font-medium"><i data-lucide="scissors" class="w-3.5 h-3.5"></i> Split</button>
-      <button onclick="switchMode('compress')" id="tab-compress-mobile" class="flex items-center justify-center gap-1 py-1.5 rounded-lg text-[11px] font-medium"><i data-lucide="minimize-2" class="w-3.5 h-3.5"></i> PDF</button>
-      <button onclick="switchMode('image')" id="tab-image-mobile" class="flex items-center justify-center gap-1 py-1.5 rounded-lg text-[11px] font-medium"><i data-lucide="image" class="w-3.5 h-3.5"></i> Foto</button>
-      <button onclick="switchMode('scan')" id="tab-scan-mobile" class="flex items-center justify-center gap-1 py-1.5 rounded-lg text-[11px] font-medium"><i data-lucide="scan-line" class="w-3.5 h-3.5"></i> Scan</button>
+  <div class="md:hidden px-4 pb-3 overflow-x-auto">
+    <div class="flex sm:grid sm:grid-cols-5 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 min-w-max sm:min-w-0">
+      <button onclick="switchMode('merge')" id="tab-merge-mobile" class="flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap"><i data-lucide="merge" class="w-3.5 h-3.5"></i> Gabung</button>
+      <button onclick="switchMode('split')" id="tab-split-mobile" class="flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap"><i data-lucide="scissors" class="w-3.5 h-3.5"></i> Pisah</button>
+      <button onclick="switchMode('compress')" id="tab-compress-mobile" class="flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap"><i data-lucide="minimize-2" class="w-3.5 h-3.5"></i> Kompres</button>
+      <button onclick="switchMode('image')" id="tab-image-mobile" class="flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap"><i data-lucide="image" class="w-3.5 h-3.5"></i> Foto</button>
+      <button onclick="switchMode('scan')" id="tab-scan-mobile" class="flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap"><i data-lucide="scan-line" class="w-3.5 h-3.5"></i> Pindai</button>
     </div>
   </div>
 </header>
@@ -863,7 +863,11 @@ document.addEventListener('DOMContentLoaded', () => {
   $('custom-filename-input').addEventListener('keydown', e => { if (e.key === 'Enter') executeProcessAndDownload(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('preview-modal').classList.contains('hidden')) closePreviewModal(); else if (!$('naming-modal').classList.contains('hidden')) closeNamingModal(); } });
 });
-function toggleTheme() { document.documentElement.classList.toggle('dark'); }
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  const metaTheme = $('meta-theme-color');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
+}
 
 function switchMode(mode) {
   if (currentMode === 'scan' && mode !== 'scan') stopScanCamera(false);
