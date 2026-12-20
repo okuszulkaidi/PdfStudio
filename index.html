@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" id="meta-theme-color" content="#0f172a">
+<meta name="theme-color" id="meta-theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="PDF Studio">
 <link rel="manifest" href="manifest.json">
+<script>try{if(localStorage.getItem('pdfstudio-theme')==='dark'){document.documentElement.classList.add('dark');document.getElementById('meta-theme-color').setAttribute('content','#0f172a');}}catch(e){}</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Next-Level PDF & Image Studio — Merge, Split, Compress & Scan Dokumen</title>
+<title>PDF Studio — Gabung, Pisah, Kompres & Pindai Dokumen</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter','system-ui','sans-serif'] } } } }
@@ -85,15 +86,20 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
 .hdr-btn{position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#f1f5f9;border:1px solid #e2e8f0;transition:all .2s}
 .dark .hdr-btn{background:#1e293b;border-color:#334155}
 .hdr-btn:active{transform:scale(.92)}
-.hdr-line{height:3px;background:linear-gradient(90deg,#ef4444,#6366f1 45%,#22d3ee)}
-.hdr-tag{font-size:10px;font-weight:600;letter-spacing:.04em;color:#64748b;display:flex;align-items:center;gap:4px;margin-top:2px;white-space:nowrap}
-.dark .hdr-tag{color:#94a3b8}
-.hdr-dot{width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.2)}
+.hdr-line{height:2px;background:linear-gradient(90deg,transparent 0,#ef4444 14%,#6366f1 50%,#22d3ee 86%,transparent 100%);opacity:.85}
+.hdr-ctx{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#4f46e5;white-space:nowrap;animation:ctxIn .3s cubic-bezier(.16,1,.3,1)}
+.dark .hdr-ctx{color:#a5b4fc}
+.hdr-ctx svg{width:12px;height:12px;flex-shrink:0}
+@keyframes ctxIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#app-header{transition:box-shadow .25s,background-color .3s}
+#app-header.hdr-scrolled{box-shadow:0 8px 24px -10px rgba(15,23,42,.22)}
+.hdr-btn svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.hdr-btn:hover svg{transform:rotate(-12deg) scale(1.08)}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
-<header style="padding-top: env(safe-area-inset-top, 0px);" class="sticky top-0 z-30 shadow-sm bg-white/95 dark:bg-slate-900/95 glass-panel transition-colors duration-300">
+<header id="app-header" style="padding-top: env(safe-area-inset-top, 0px);" class="sticky top-0 z-30 shadow-sm bg-white/95 dark:bg-slate-900/95 glass-panel transition-colors duration-300">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between">
     <div class="okus-brand play-anim" id="okusBrand">
       <div class="okus-icon-stage">
@@ -155,7 +161,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
           <span class="okus-layer okus-word">OKUS</span>
           <span class="okus-layer okus-pdf">PDF Studio</span>
         </div>
-        <div class="hdr-tag"><span class="hdr-dot"></span>100% lokal · Offline</div>
+        <div class="hdr-ctx" id="hdr-ctx"></div>
       </div>
     </div>
     <nav class="hidden md:flex p-1 gap-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60">
@@ -165,7 +171,8 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
       <button onclick="switchMode('image')" id="tab-image" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="image" class="w-4 h-4"></i> Foto</button>
       <button onclick="switchMode('scan')" id="tab-scan" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="scan-line" class="w-4 h-4"></i> Pindai</button>
     </nav>
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5">
+      <button onclick="showPrivacyInfo()" class="hdr-btn hidden min-[400px]:flex" title="Privasi" aria-label="Info privasi"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-500"></i></button>
       <button onclick="toggleHistoryDrawer()" class="hdr-btn" title="Riwayat" aria-label="Riwayat">
         <i data-lucide="history" class="w-5 h-5 text-indigo-500"></i>
         <span id="history-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold bg-rose-500 text-white rounded-full ring-2 ring-white dark:ring-slate-900">0</span>
@@ -779,6 +786,7 @@ const ICON_PATHS = {
   'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   'scan-line': '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/>',
   'scan': '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>',
+  'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   'history': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
   'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
@@ -906,12 +914,35 @@ function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
   const metaTheme = $('meta-theme-color');
   if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
+  try { localStorage.setItem('pdfstudio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
 }
+
+function showPrivacyInfo() {
+  showToast('Privat: semua file diproses di perangkat Anda dan tidak diunggah ke server.', 'success');
+}
+
+const MODE_META = {
+  merge:    { label: 'Gabung PDF' },
+  split:    { label: 'Pisah PDF' },
+  compress: { label: 'Kompres PDF' },
+  image:    { label: 'Kompres Foto' },
+  scan:     { label: 'Pindai Dokumen' }
+};
+const MODE_ICON = { merge: 'merge', split: 'scissors', compress: 'minimize-2', image: 'image', scan: 'scan-line' };
+function updateHeaderContext(mode) {
+  const el = $('hdr-ctx'); if (!el) return;
+  el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + (ICON_PATHS[MODE_ICON[mode]] || '') + '</svg><span>' + MODE_META[mode].label + '</span>';
+  el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+}
+window.addEventListener('scroll', () => {
+  const h = $('app-header'); if (h) h.classList.toggle('hdr-scrolled', window.scrollY > 6);
+}, { passive: true });
 
 function switchMode(mode) {
   if (currentMode === 'scan' && mode !== 'scan') stopScanCamera(false);
   const changed = currentMode !== mode;
   currentMode = mode;
+  updateHeaderContext(mode);
   ['merge','split','compress','image','scan'].forEach(k => {
     const active = k === mode;
     const v = $('view-' + k);
