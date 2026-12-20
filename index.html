@@ -209,7 +209,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
 <section id="view-merge" class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
-      <h2 class="text-2xl font-bold tracking-tight">Gabungkan PDF (Merge)</h2>
+      <h2 class="text-xl font-bold tracking-tight">Gabungkan PDF</h2>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Seret dan atur urutan file PDF sesuai keinginan sebelum digabungkan.</p>
     </div>
     <div class="flex items-center gap-3" id="merge-actions-top" style="display:none;">
@@ -223,7 +223,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
     <input type="file" id="merge-file-input" accept="application/pdf" multiple class="hidden" onchange="handleMergeUpload(this.files)">
     <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i data-lucide="file-plus-2" class="w-7 h-7"></i></div>
     <h3 class="text-base font-semibold">Pilih beberapa file PDF</h3>
-    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs mx-auto">Mendukung banyak dokumen sekaligus. Proses 100% lokal di perangkat Anda.</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs mx-auto">Pilih banyak dokumen sekaligus. File diproses di perangkat Anda dan tidak diunggah ke server.</p>
     <span class="inline-flex items-center gap-1.5 mt-5 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-md shadow-indigo-500/25"><i data-lucide="plus" class="w-4 h-4"></i> Pilih File PDF</span>
   </div>
   <div id="merge-list-container" class="hidden space-y-6">
@@ -242,7 +242,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
 <section id="view-split" class="hidden space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
-      <h2 class="text-2xl font-bold tracking-tight">Pisahkan PDF (Split)</h2>
+      <h2 class="text-xl font-bold tracking-tight">Pisahkan PDF</h2>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pilih halaman tertentu secara visual, masukkan rentang halaman, atau ekstrak semua.</p>
     </div>
     <button id="split-reset-btn" onclick="resetSplitView()" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 items-center gap-1.5"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Ganti File PDF</button>
@@ -289,7 +289,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <h2 class="text-2xl font-bold tracking-tight">Kompres PDF (Ultra Engine)</h2>
+        <h2 class="text-xl font-bold tracking-tight">Kompres PDF</h2>
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Hybrid Raster & Stream Optimizer</span>
       </div>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Perkecil ukuran file PDF dengan 4 pilihan mode: <strong>Ringan</strong>, <strong>Sedang</strong>, <strong>Kuat</strong>, dan <strong>Ekstrem</strong> (ukuran ultra kecil).</p>
@@ -365,7 +365,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <h2 class="text-2xl font-bold tracking-tight">Kompres & Resize Foto</h2>
+        <h2 class="text-xl font-bold tracking-tight">Kompres & Resize Foto</h2>
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20">JPG · PNG · WebP</span>
       </div>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pilih dimensi mudah (Kecil/Medium/Besar), skala persentase (%), atau resolusi Lebar × Tinggi dengan estimasi ukuran real-time.</p>
@@ -382,7 +382,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
     <input type="file" id="image-file-input" accept="image/jpeg,image/png,image/webp" multiple class="hidden" onchange="handleImageUpload(this.files)">
     <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i data-lucide="image-plus" class="w-7 h-7"></i></div>
     <h3 class="text-base font-semibold">Pilih foto (JPG, PNG, WebP)</h3>
-    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs mx-auto">Mendukung kompresi 1 foto maupun banyak foto sekaligus. 100% lokal.</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs mx-auto">Kompres satu foto atau banyak foto sekaligus. File diproses di perangkat Anda dan tidak diunggah ke server.</p>
     <span class="inline-flex items-center gap-1.5 mt-5 px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-semibold shadow-md shadow-sky-500/25"><i data-lucide="image-plus" class="w-4 h-4"></i> Pilih Foto</span>
   </div>
 
@@ -568,7 +568,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <h2 class="text-2xl font-bold tracking-tight">Pro Document Scanner</h2>
+        <h2 class="text-xl font-bold tracking-tight">Pindai Dokumen</h2>
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20">Auto-Deteksi Benda · Auto-Lurus · Multi-PDF</span>
       </div>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pindai dokumen dari kamera atau galeri. Otomatis mendeteksi tepi objek, meluruskan perspektif, dan menyimpan ke daftar file.</p>

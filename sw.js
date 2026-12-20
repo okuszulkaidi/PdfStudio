@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pdf-studio-pwa-v8';
+const CACHE_NAME = 'pdf-studio-pwa-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
