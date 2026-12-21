@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" id="meta-theme-color" content="#4338ca">
+<meta name="theme-color" id="meta-theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PDF Studio">
 <link rel="manifest" href="manifest.json">
-<script>try{if(localStorage.getItem('pdfstudio-theme')==='dark'){document.documentElement.classList.add('dark');document.getElementById('meta-theme-color').setAttribute('content','#1e1b4b');}}catch(e){}</script>
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>PDF Studio — Gabung, Pisah, Kompres & Pindai Dokumen</title>
+<title>Next-Level PDF & Image Studio — Merge, Split, Compress & Scan Dokumen</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter','system-ui','sans-serif'] } } } }
@@ -64,61 +63,12 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
 .dark .okus-pdf { background: linear-gradient(90deg, #f87171, #60a5fa, #22d3ee); -webkit-background-clip: text; color: transparent; }
 .play-anim .okus-pdf { animation: pdfEnterStay 1.8s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards; }
 @keyframes pdfEnterStay { 0%, 58% { opacity: 0; transform: translateY(18px); } 100% { opacity: 1; transform: translateY(0); } }
-
-/* ===== v2: tab & header ===== */
-.mtab{position:relative;color:#64748b;-webkit-tap-highlight-color:transparent}
-.dark .mtab{color:#94a3b8}
-.mtab::before{content:'';position:absolute;top:-6px;left:50%;width:0;height:3px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#6366f1,#3b82f6);transform:translateX(-50%);transition:width .28s cubic-bezier(.16,1,.3,1)}
-.mtab.is-active::before{width:34px}
-.mtab .mt-ico{display:flex;align-items:center;justify-content:center;padding:4px 18px;border-radius:999px;transition:background .25s,transform .25s,color .25s}
-.mtab .mt-ico svg{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-.mtab.is-active{color:#4338ca;font-weight:700}
-.dark .mtab.is-active{color:#c7d2fe}
-.mtab.is-active .mt-ico{background:rgba(99,102,241,.16);color:#4f46e5}
-.dark .mtab.is-active .mt-ico{background:rgba(129,140,248,.24);color:#c7d2fe}
-.mtab.is-active .mt-ico svg{transform:scale(1.12);stroke-width:2.4}
-.mtab:active .mt-ico{transform:scale(.92)}
-.dtab{color:#475569}.dark .dtab{color:#94a3b8}
-.dtab:hover{color:#4f46e5}
-.dtab.is-active{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff!important;box-shadow:0 4px 12px rgba(79,70,229,.35)}
-@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.view-anim{animation:viewIn .28s cubic-bezier(.16,1,.3,1)}
-.hdr-btn{position:relative;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#f1f5f9;border:1px solid #e2e8f0;transition:all .2s}
-.dark .hdr-btn{background:#1e293b;border-color:#334155}
-.hdr-btn:active{transform:scale(.92)}
-.hdr-line{height:2px;background:linear-gradient(90deg,transparent 0,#ef4444 14%,#6366f1 50%,#22d3ee 86%,transparent 100%);opacity:.85}
-.hdr-ctx{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#4f46e5;white-space:nowrap;animation:ctxIn .3s cubic-bezier(.16,1,.3,1)}
-.dark .hdr-ctx{color:#a5b4fc}
-.hdr-ctx svg{width:12px;height:12px;flex-shrink:0}
-@keyframes ctxIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-#app-header{transition:box-shadow .25s,background-color .3s}
-#app-header.hdr-scrolled{box-shadow:0 8px 24px -10px rgba(15,23,42,.22)}
-.hdr-btn svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
-.hdr-btn:hover svg{transform:rotate(-12deg) scale(1.08)}
-
-/* ===== v4: header hero ===== */
-.app-hdr{--ok-k:#fff;--pdf-circle-bg:#0b1120;--pdf-circle-ring:rgba(255,255,255,.45);
-  background:linear-gradient(180deg,rgb(64,56,194) 0,rgba(64,56,194,0) 52px),radial-gradient(120% 140% at 92% -30%,rgba(255,255,255,.30),transparent 46%),radial-gradient(80% 120% at 0% 130%,rgba(34,211,238,.40),transparent 55%),linear-gradient(135deg,#4338ca 0%,#4f46e5 48%,#2563eb 100%);
-  border-radius:0 0 26px 26px;box-shadow:0 14px 32px -14px rgba(67,56,202,.65);color:#fff}
-.dark .app-hdr{background:linear-gradient(180deg,rgb(29,26,72) 0,rgba(29,26,72,0) 52px),radial-gradient(120% 140% at 92% -30%,rgba(129,140,248,.30),transparent 46%),radial-gradient(80% 120% at 0% 130%,rgba(14,165,233,.28),transparent 55%),linear-gradient(135deg,#0b1120 0%,#1e1b4b 55%,#1e3a8a 100%);box-shadow:0 14px 32px -14px rgba(0,0,0,.7)}
-.app-hdr .okus-word,.dark .app-hdr .okus-word{color:#fff}
-.app-hdr .okus-pdf,.dark .app-hdr .okus-pdf{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;font-size:20px;letter-spacing:.01em;text-shadow:0 2px 12px rgba(15,23,42,.25)}
-.app-hdr .okus-stage{width:128px;height:30px}
-.app-hdr .okus-icon-stage{filter:drop-shadow(0 4px 10px rgba(15,23,42,.35))}
-.app-hdr .hdr-ctx,.dark .app-hdr .hdr-ctx{color:#fff;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.25);padding:2px 9px 2px 7px;border-radius:999px;margin-top:5px;font-size:9.5px;width:max-content}
-.app-hdr .hdr-btn,.dark .app-hdr .hdr-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.30);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.app-hdr .hdr-btn:hover{background:rgba(255,255,255,.25)}
-.app-hdr .hdr-nav{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
-.app-hdr .dtab{color:rgba(255,255,255,.85)}
-.app-hdr .dtab:hover{color:#fff;background:rgba(255,255,255,.12)}
-.app-hdr .dtab.is-active{background:#fff;color:#4338ca!important;box-shadow:0 6px 16px rgba(15,23,42,.25)}
-#app-header.hdr-scrolled{box-shadow:0 16px 36px -12px rgba(67,56,202,.75)}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
 
-<header id="app-header" style="padding-top: env(safe-area-inset-top, 0px);" class="app-hdr sticky top-0 z-30">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between">
+<header style="padding-top: env(safe-area-inset-top, 0px);" class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 glass-panel transition-colors duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
     <div class="okus-brand play-anim" id="okusBrand">
       <div class="okus-icon-stage">
         <!-- Logo 1: OK (berputar 1x lalu hilang) -->
@@ -174,29 +124,25 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
           </svg>
         </div>
       </div>
-      <div class="flex flex-col justify-center">
-        <div class="okus-stage">
-          <span class="okus-layer okus-word">OKUS</span>
-          <span class="okus-layer okus-pdf">PDF Studio</span>
-        </div>
-        <div class="hdr-ctx" id="hdr-ctx"></div>
+      <div class="okus-stage">
+        <span class="okus-layer okus-word">OKUS</span>
+        <span class="okus-layer okus-pdf">PDF Studio</span>
       </div>
     </div>
-    <nav class="hdr-nav hidden md:flex p-1 gap-1 rounded-xl">
-      <button onclick="switchMode('merge')" id="tab-merge" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="merge" class="w-4 h-4"></i> Gabung</button>
-      <button onclick="switchMode('split')" id="tab-split" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="scissors" class="w-4 h-4"></i> Pisah</button>
-      <button onclick="switchMode('compress')" id="tab-compress" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="minimize-2" class="w-4 h-4"></i> Kompres</button>
-      <button onclick="switchMode('image')" id="tab-image" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="image" class="w-4 h-4"></i> Foto</button>
-      <button onclick="switchMode('scan')" id="tab-scan" class="dtab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all"><i data-lucide="scan-line" class="w-4 h-4"></i> Pindai</button>
+    <nav class="hidden md:flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60">
+      <button onclick="switchMode('merge')" id="tab-merge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="merge" class="w-4 h-4"></i> Gabung</button>
+      <button onclick="switchMode('split')" id="tab-split" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="scissors" class="w-4 h-4"></i> Pisah</button>
+      <button onclick="switchMode('compress')" id="tab-compress" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="minimize-2" class="w-4 h-4"></i> Kompres</button>
+      <button onclick="switchMode('image')" id="tab-image" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="image" class="w-4 h-4"></i> Foto</button>
+      <button onclick="switchMode('scan')" id="tab-scan" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="scan-line" class="w-4 h-4"></i> Pindai</button>
     </nav>
-    <div class="flex items-center gap-1.5">
-      <button onclick="showPrivacyInfo()" class="hdr-btn hidden min-[400px]:flex" title="Privasi" aria-label="Info privasi"><i data-lucide="shield-check" class="w-5 h-5 text-emerald-300"></i></button>
-      <button onclick="toggleHistoryDrawer()" class="hdr-btn" title="Riwayat" aria-label="Riwayat">
-        <i data-lucide="history" class="w-5 h-5 text-white"></i>
-        <span id="history-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold bg-rose-500 text-white rounded-full ring-2 ring-indigo-700">0</span>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleHistoryDrawer()" class="relative flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
+        <i data-lucide="history" class="w-4 h-4 text-indigo-500"></i><span class="hidden sm:inline">Riwayat</span>
+        <span id="history-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-indigo-600 text-white rounded-full">0</span>
       </button>
-      <button onclick="toggleTheme()" class="hdr-btn" title="Ganti Tema" aria-label="Ganti Tema">
-        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-300"></i><i data-lucide="moon" class="w-5 h-5 block dark:hidden text-white"></i>
+      <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors" title="Ganti Tema">
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i><i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-600"></i>
       </button>
     </div>
   </div>
@@ -209,7 +155,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
 <section id="view-merge" class="space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
-      <h2 class="text-xl font-bold tracking-tight">Gabungkan PDF</h2>
+      <h2 class="text-2xl font-bold tracking-tight">Gabungkan PDF (Merge)</h2>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Seret dan atur urutan file PDF sesuai keinginan sebelum digabungkan.</p>
     </div>
     <div class="flex items-center gap-3" id="merge-actions-top" style="display:none;">
@@ -223,7 +169,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
     <input type="file" id="merge-file-input" accept="application/pdf" multiple class="hidden" onchange="handleMergeUpload(this.files)">
     <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i data-lucide="file-plus-2" class="w-7 h-7"></i></div>
     <h3 class="text-base font-semibold">Pilih beberapa file PDF</h3>
-    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs mx-auto">Pilih banyak dokumen sekaligus. File diproses di perangkat Anda dan tidak diunggah ke server.</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs mx-auto">Mendukung banyak dokumen sekaligus. Proses 100% lokal di perangkat Anda.</p>
     <span class="inline-flex items-center gap-1.5 mt-5 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-md shadow-indigo-500/25"><i data-lucide="plus" class="w-4 h-4"></i> Pilih File PDF</span>
   </div>
   <div id="merge-list-container" class="hidden space-y-6">
@@ -242,7 +188,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
 <section id="view-split" class="hidden space-y-6">
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
-      <h2 class="text-xl font-bold tracking-tight">Pisahkan PDF</h2>
+      <h2 class="text-2xl font-bold tracking-tight">Pisahkan PDF (Split)</h2>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pilih halaman tertentu secara visual, masukkan rentang halaman, atau ekstrak semua.</p>
     </div>
     <button id="split-reset-btn" onclick="resetSplitView()" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 items-center gap-1.5"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Ganti File PDF</button>
@@ -289,7 +235,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <h2 class="text-xl font-bold tracking-tight">Kompres PDF</h2>
+        <h2 class="text-2xl font-bold tracking-tight">Kompres PDF (Ultra Engine)</h2>
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Hybrid Raster & Stream Optimizer</span>
       </div>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Perkecil ukuran file PDF dengan 4 pilihan mode: <strong>Ringan</strong>, <strong>Sedang</strong>, <strong>Kuat</strong>, dan <strong>Ekstrem</strong> (ukuran ultra kecil).</p>
@@ -365,7 +311,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <h2 class="text-xl font-bold tracking-tight">Kompres & Resize Foto</h2>
+        <h2 class="text-2xl font-bold tracking-tight">Kompres & Resize Foto</h2>
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/20">JPG · PNG · WebP</span>
       </div>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pilih dimensi mudah (Kecil/Medium/Besar), skala persentase (%), atau resolusi Lebar × Tinggi dengan estimasi ukuran real-time.</p>
@@ -382,7 +328,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
     <input type="file" id="image-file-input" accept="image/jpeg,image/png,image/webp" multiple class="hidden" onchange="handleImageUpload(this.files)">
     <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i data-lucide="image-plus" class="w-7 h-7"></i></div>
     <h3 class="text-base font-semibold">Pilih foto (JPG, PNG, WebP)</h3>
-    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs mx-auto">Kompres satu foto atau banyak foto sekaligus. File diproses di perangkat Anda dan tidak diunggah ke server.</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs mx-auto">Mendukung kompresi 1 foto maupun banyak foto sekaligus. 100% lokal.</p>
     <span class="inline-flex items-center gap-1.5 mt-5 px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-semibold shadow-md shadow-sky-500/25"><i data-lucide="image-plus" class="w-4 h-4"></i> Pilih Foto</span>
   </div>
 
@@ -568,7 +514,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div>
       <div class="flex flex-wrap items-center gap-2.5">
-        <h2 class="text-xl font-bold tracking-tight">Pindai Dokumen</h2>
+        <h2 class="text-2xl font-bold tracking-tight">Pro Document Scanner</h2>
         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20">Auto-Deteksi Benda · Auto-Lurus · Multi-PDF</span>
       </div>
       <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pindai dokumen dari kamera atau galeri. Otomatis mendeteksi tepi objek, meluruskan perspektif, dan menyimpan ke daftar file.</p>
@@ -714,11 +660,11 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
 <!-- MOBILE BOTTOM NAVIGATION BAR -->
 <nav style="padding-bottom: env(safe-area-inset-bottom, 0px);" class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 glass-panel px-2 pt-1.5 pb-1.5 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.3)]">
   <div class="grid grid-cols-5 gap-1">
-    <button onclick="switchMode('merge')" id="tab-merge-mobile" class="mtab flex flex-col items-center justify-center gap-0.5 pt-1 pb-0.5 text-[11px] font-semibold transition-all"><span class="mt-ico"><i data-lucide="merge" class="w-5 h-5"></i></span>Gabung</button>
-    <button onclick="switchMode('split')" id="tab-split-mobile" class="mtab flex flex-col items-center justify-center gap-0.5 pt-1 pb-0.5 text-[11px] font-semibold transition-all"><span class="mt-ico"><i data-lucide="scissors" class="w-5 h-5"></i></span>Pisah</button>
-    <button onclick="switchMode('compress')" id="tab-compress-mobile" class="mtab flex flex-col items-center justify-center gap-0.5 pt-1 pb-0.5 text-[11px] font-semibold transition-all"><span class="mt-ico"><i data-lucide="minimize-2" class="w-5 h-5"></i></span>Kompres</button>
-    <button onclick="switchMode('image')" id="tab-image-mobile" class="mtab flex flex-col items-center justify-center gap-0.5 pt-1 pb-0.5 text-[11px] font-semibold transition-all"><span class="mt-ico"><i data-lucide="image" class="w-5 h-5"></i></span>Foto</button>
-    <button onclick="switchMode('scan')" id="tab-scan-mobile" class="mtab flex flex-col items-center justify-center gap-0.5 pt-1 pb-0.5 text-[11px] font-semibold transition-all"><span class="mt-ico"><i data-lucide="scan-line" class="w-5 h-5"></i></span>Pindai</button>
+    <button onclick="switchMode('merge')" id="tab-merge-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="merge" class="w-5 h-5"></i> Gabung</button>
+    <button onclick="switchMode('split')" id="tab-split-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="scissors" class="w-5 h-5"></i> Pisah</button>
+    <button onclick="switchMode('compress')" id="tab-compress-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="minimize-2" class="w-5 h-5"></i> Kompres</button>
+    <button onclick="switchMode('image')" id="tab-image-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="image" class="w-5 h-5"></i> Foto</button>
+    <button onclick="switchMode('scan')" id="tab-scan-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="scan-line" class="w-5 h-5"></i> Pindai</button>
   </div>
 </nav>
 
@@ -803,7 +749,6 @@ const ICON_PATHS = {
   'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   'scan-line': '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/>',
   'scan': '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>',
-  'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   'history': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
   'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
@@ -930,48 +875,23 @@ document.addEventListener('DOMContentLoaded', () => {
 function toggleTheme() {
   const isDark = document.documentElement.classList.toggle('dark');
   const metaTheme = $('meta-theme-color');
-  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#1e1b4b' : '#4338ca');
-  try { localStorage.setItem('pdfstudio-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0f172a' : '#ffffff');
 }
-
-function showPrivacyInfo() {
-  showToast('Privat: semua file diproses di perangkat Anda dan tidak diunggah ke server.', 'success');
-}
-
-const MODE_META = {
-  merge:    { label: 'Gabung PDF' },
-  split:    { label: 'Pisah PDF' },
-  compress: { label: 'Kompres PDF' },
-  image:    { label: 'Kompres Foto' },
-  scan:     { label: 'Pindai Dokumen' }
-};
-const MODE_ICON = { merge: 'merge', split: 'scissors', compress: 'minimize-2', image: 'image', scan: 'scan-line' };
-function updateHeaderContext(mode) {
-  const el = $('hdr-ctx'); if (!el) return;
-  el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + (ICON_PATHS[MODE_ICON[mode]] || '') + '</svg><span>' + MODE_META[mode].label + '</span>';
-  el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
-}
-window.addEventListener('scroll', () => {
-  const h = $('app-header'); if (h) h.classList.toggle('hdr-scrolled', window.scrollY > 6);
-}, { passive: true });
 
 function switchMode(mode) {
   if (currentMode === 'scan' && mode !== 'scan') stopScanCamera(false);
-  const changed = currentMode !== mode;
   currentMode = mode;
-  updateHeaderContext(mode);
+  const on = ['bg-white','dark:bg-slate-700','text-indigo-600','dark:text-indigo-400','shadow-sm'];
+  const off = ['text-slate-600','dark:text-slate-400'];
   ['merge','split','compress','image','scan'].forEach(k => {
     const active = k === mode;
-    const v = $('view-' + k);
-    v.classList.toggle('hidden', !active);
-    if (active && changed) { v.classList.remove('view-anim'); void v.offsetWidth; v.classList.add('view-anim'); }
+    $('view-' + k).classList.toggle('hidden', !active);
     ['tab-' + k, 'tab-' + k + '-mobile'].forEach(id => {
       const el = $(id); if (!el) return;
-      el.classList.toggle('is-active', active);
-      el.setAttribute('aria-current', active ? 'page' : 'false');
+      on.forEach(c => el.classList.toggle(c, active));
+      off.forEach(c => el.classList.toggle(c, !active));
     });
   });
-  if (changed) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 // ---------- Drag & drop ----------
@@ -2630,6 +2550,57 @@ function requestAppFullscreen() {
     el.requestFullscreen().catch(() => {});
   }
 }
+</script>
+<style>
+#pwa-install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99999;display:none;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#0f172a;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;max-width:480px;margin:0 auto}
+#pwa-install.show{display:flex}
+#pwa-install img{width:40px;height:40px;border-radius:10px;flex:none}
+#pwa-install .t{flex:1;min-width:0;font-size:13px;line-height:1.35}
+#pwa-install .t b{display:block;font-size:14px}
+#pwa-install button{border:0;border-radius:10px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer}
+#pwa-install .go{background:#6366f1;color:#fff}
+#pwa-install .x{background:transparent;color:#94a3b8;padding:9px 6px}
+</style>
+<div id="pwa-install" role="dialog" aria-label="Instal aplikasi">
+  <img src="icon-192.png" alt="">
+  <div class="t"><b>Instal PDF Studio</b><span id="pwa-install-text">Pasang di layar utama agar bisa dibuka seperti aplikasi.</span></div>
+  <button class="go" id="pwa-install-go" type="button">Instal</button>
+  <button class="x" id="pwa-install-x" type="button" aria-label="Tutup">✕</button>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('pwa-install');
+  var go=document.getElementById('pwa-install-go');
+  var txt=document.getElementById('pwa-install-text');
+  var deferred=null;
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||window.navigator.standalone===true;
+  if(standalone) return;
+  try{ if(localStorage.getItem('pwaInstallDismissed')===String(new Date().toDateString())) return; }catch(e){}
+  function show(){ box.classList.add('show'); }
+  function hide(remember){ box.classList.remove('show'); if(remember){ try{localStorage.setItem('pwaInstallDismissed',String(new Date().toDateString()));}catch(e){} } }
+  document.getElementById('pwa-install-x').addEventListener('click',function(){hide(true);});
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e; go.style.display=''; show();
+  });
+  go.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; hide(false); });
+  });
+  window.addEventListener('appinstalled',function(){ hide(false); });
+  var ua=navigator.userAgent||'';
+  var isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|TikTok|MicroMessenger|Telegram/i.test(ua);
+  if(isIOS){
+    go.style.display='none';
+    txt.innerHTML=inApp?'Buka lewat <b style="display:inline">Safari</b>, lalu ketuk Bagikan → <b style="display:inline">Tambah ke Layar Utama</b>.':'Ketuk ikon Bagikan di Safari, lalu pilih <b style="display:inline">Tambah ke Layar Utama</b>.';
+    setTimeout(show,2500);
+  } else if(inApp){
+    go.style.display='none';
+    txt.textContent='Buka tautan ini lewat Chrome (menu ⋮ → Buka di browser) agar bisa diinstal.';
+    setTimeout(show,2500);
+  }
+})();
 </script>
 </body>
 </html>
