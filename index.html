@@ -24,6 +24,9 @@ tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
 <style>
 body { font-family: 'Inter', sans-serif; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -135,6 +138,7 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
       <button onclick="switchMode('compress')" id="tab-compress" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="minimize-2" class="w-4 h-4"></i> Kompres</button>
       <button onclick="switchMode('image')" id="tab-image" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="image" class="w-4 h-4"></i> Foto</button>
       <button onclick="switchMode('scan')" id="tab-scan" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="scan-line" class="w-4 h-4"></i> Pindai</button>
+      <button onclick="switchMode('word')" id="tab-word" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all"><i data-lucide="file-text" class="w-4 h-4"></i> Word</button>
     </nav>
     <div class="flex items-center gap-2">
       <button onclick="toggleHistoryDrawer()" class="relative flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors">
@@ -509,162 +513,253 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; appearance:no
   </div>
 </section>
 
-<!-- SCAN DOKUMEN PRO -->
-<section id="view-scan" class="hidden space-y-6">
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<!-- SCAN DOKUMEN SEDERHANA -->
+<section id="view-scan" class="hidden space-y-5">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
     <div>
-      <div class="flex flex-wrap items-center gap-2.5">
-        <h2 class="text-2xl font-bold tracking-tight">Pro Document Scanner</h2>
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/20">Auto-Deteksi Benda · Auto-Lurus · Multi-PDF</span>
-      </div>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pindai dokumen dari kamera atau galeri. Otomatis mendeteksi tepi objek, meluruskan perspektif, dan menyimpan ke daftar file.</p>
+      <h2 class="text-2xl font-bold tracking-tight">Scan Dokumen ke PDF</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Foto dokumen, rapikan seperlunya, lalu simpan jadi file PDF.</p>
     </div>
-    <div class="flex items-center gap-3">
-      <button id="scan-clear-pages-btn" onclick="clearScannedPages()" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 items-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4"></i> Hapus Semua</button>
-    </div>
+    <button id="scan-clear-pages-btn" onclick="clearScannedPages()" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 items-center gap-1.5 w-fit"><i data-lucide="trash-2" class="w-4 h-4"></i> Hapus Semua</button>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-    <!-- Area Kerja Scanner -->
-    <div class="lg:col-span-8 rounded-2xl bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm min-h-[440px] flex flex-col items-center justify-center p-4 relative overflow-hidden"
-         ondragover="handleDragOver(event,this)" ondragleave="handleDragLeave(event,this)" ondrop="handleDrop(event,this,'scan')">
-      <div id="scan-placeholder" class="text-center text-slate-400 space-y-3 max-w-sm">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><i data-lucide="scan-line" class="w-8 h-8"></i></div>
-        <h3 class="text-base font-semibold text-slate-200">Siap Memindai Dokumen</h3>
-        <p class="text-xs leading-relaxed">Buka kamera untuk memotret dokumen secara langsung, atau pilih gambar. Sistem otomatis mendeteksi objek, merapikan kemiringan, dan auto-fit.</p>
-        <div class="flex items-center justify-center gap-2.5 pt-2">
-          <button type="button" onclick="startScanCamera()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/20"><i data-lucide="camera" class="w-4 h-4"></i> Buka Kamera</button>
-          <label class="cursor-pointer px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs flex items-center gap-1.5">
-            <i data-lucide="image-plus" class="w-4 h-4"></i> Pilih Foto
-            <input type="file" id="scan-file-input" accept="image/*" class="hidden" onchange="handleScanFileUpload(this.files[0])">
-            <input type="file" id="scan-native-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleScanFileUpload(this.files[0])">
-          </label>
-        </div>
+  <!-- Indikator Langkah Sederhana -->
+  <div class="flex items-center justify-center gap-2 text-[11px] font-semibold text-slate-400">
+    <span id="scan-step-1" class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">1. Foto</span>
+    <span>→</span>
+    <span id="scan-step-2" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">2. Rapikan</span>
+    <span>→</span>
+    <span id="scan-step-3" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800">3. Simpan</span>
+  </div>
+
+  <!-- Area Utama Scanner (Satu Kolom, Semua Tombol Langsung Terlihat Tanpa Scroll) -->
+  <div class="max-w-2xl mx-auto rounded-2xl bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden"
+       ondragover="handleDragOver(event,this)" ondragleave="handleDragLeave(event,this)" ondrop="handleDrop(event,this,'scan')">
+
+    <!-- 1. Tampilan Awal -->
+    <div id="scan-placeholder" class="p-8 sm:p-12 text-center text-slate-300 space-y-5">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+        <i data-lucide="scan-line" class="w-8 h-8"></i>
       </div>
-
-      <video id="scan-video" class="hidden max-h-[500px] w-auto rounded-xl" autoplay playsinline></video>
-      <div id="scan-crop-container" class="hidden w-full max-h-[500px] flex items-center justify-center">
-        <img id="scan-image-source" class="max-h-[500px] max-w-full block" alt="Dokumen">
+      <div class="space-y-1.5">
+        <h3 class="text-lg font-bold text-white">Mulai Scan Dokumen</h3>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-xs mx-auto">Buka kamera untuk langsung memotret, atau pilih foto dokumen dari galeri.</p>
       </div>
-      <div id="scan-result-stage" class="hidden w-full flex flex-col items-center gap-2.5">
-        <div id="scan-detect-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-          <i data-lucide="scan" class="w-3.5 h-3.5"></i>
-          <span id="scan-detect-text">Objek terdeteksi · Auto-Lurus & Auto-Fit</span>
-        </div>
-        <canvas id="scan-canvas-result" class="max-h-[470px] max-w-full rounded-lg shadow-xl bg-white"></canvas>
-      </div>
-    </div>
-
-    <!-- Panel Kontrol Scanner -->
-    <div class="lg:col-span-4 space-y-4">
-      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-        <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-          <i data-lucide="camera" class="w-4 h-4 text-amber-500"></i>
-          <h3 class="text-sm font-bold">1. Sumber Dokumen</h3>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="startScanCamera()" class="py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"><i data-lucide="camera" class="w-4 h-4"></i> Kamera</button>
-          <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
-            <i data-lucide="folder-open" class="w-4 h-4 text-amber-500"></i> Unggah Foto
-            <input type="file" id="scan-file-input-side" accept="image/*" class="hidden" onchange="handleScanFileUpload(this.files[0])">
-          </label>
-        </div>
-        <div id="scan-cam-controls" class="hidden grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="captureScanPhoto()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5"><i data-lucide="aperture" class="w-4 h-4"></i> Jepret Foto</button>
-          <button type="button" onclick="stopScanCamera(true)" class="py-2.5 px-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-semibold text-xs">Batal</button>
-        </div>
-      </div>
-
-      <!-- Step 2: Crop Manual Opsional -->
-      <div id="scan-crop-panel" class="hidden p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-        <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-          <i data-lucide="crop" class="w-4 h-4 text-amber-500"></i>
-          <h3 class="text-sm font-bold">2. Sesuaikan Area Crop</h3>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="rotateScanCropper()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5"><i data-lucide="rotate-cw" class="w-4 h-4"></i> Putar 90°</button>
-          <button type="button" onclick="applyScanCrop()" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5"><i data-lucide="check" class="w-4 h-4"></i> Terapkan Crop</button>
-        </div>
-      </div>
-
-      <!-- Step 3: Filter & Simpan ke List -->
-      <div id="scan-filter-panel" class="hidden p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-          <div class="flex items-center gap-2">
-            <i data-lucide="wand-2" class="w-4 h-4 text-amber-500"></i>
-            <h3 class="text-sm font-bold">2. Koreksi & Filter Hasil</h3>
-          </div>
-          <button type="button" onclick="resetScanToCrop()" class="text-[11px] font-semibold text-indigo-500 hover:underline">Crop Manual</button>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="rotateScanResult(-90)" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold text-[11px] flex items-center justify-center gap-1"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> -90°</button>
-          <button type="button" onclick="rotateScanResult(90)" class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold text-[11px] flex items-center justify-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> +90°</button>
-          <button type="button" onclick="rerunAutoDetectOnCurrent()" class="py-1.5 px-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 font-semibold text-[11px] flex items-center justify-center gap-1"><i data-lucide="scan" class="w-3.5 h-3.5"></i> Auto-Fit</button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="setScanFilter('magic')" id="scan-flt-magic" class="scan-flt-btn py-2 px-3 rounded-xl text-xs font-bold border-2 transition-all">Magic Color</button>
-          <button type="button" onclick="setScanFilter('bw')" id="scan-flt-bw" class="scan-flt-btn py-2 px-3 rounded-xl text-xs font-bold border-2 transition-all">Hitam Putih</button>
-          <button type="button" onclick="setScanFilter('gray')" id="scan-flt-gray" class="scan-flt-btn py-2 px-3 rounded-xl text-xs font-bold border-2 transition-all">Grayscale</button>
-          <button type="button" onclick="setScanFilter('original')" id="scan-flt-original" class="scan-flt-btn py-2 px-3 rounded-xl text-xs font-bold border-2 transition-all">Asli</button>
-        </div>
-
-        <div class="space-y-3 pt-1">
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="font-medium text-slate-500 dark:text-slate-400">Kecerahan</span>
-              <span id="scan-bright-val" class="font-bold text-amber-500">12</span>
-            </div>
-            <input type="range" id="scan-bright-range" min="-50" max="50" value="12" oninput="updateScanAdjustments()" class="w-full">
-          </div>
-          <div class="space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="font-medium text-slate-500 dark:text-slate-400">Kontras</span>
-              <span id="scan-contrast-val" class="font-bold text-amber-500">28</span>
-            </div>
-            <input type="range" id="scan-contrast-range" min="-50" max="80" value="28" oninput="updateScanAdjustments()" class="w-full">
-          </div>
-        </div>
-
-        <button type="button" onclick="addCurrentScanToPages()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-1.5">
-          <i data-lucide="plus-circle" class="w-4 h-4"></i> Simpan ke Daftar File
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-1">
+        <button type="button" onclick="startScanCamera()" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 transition-transform active:scale-95">
+          <i data-lucide="camera" class="w-5 h-5"></i> Buka Kamera
         </button>
+        <label class="cursor-pointer px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-transform active:scale-95">
+          <i data-lucide="image-plus" class="w-5 h-5"></i> Pilih dari Galeri
+          <input type="file" id="scan-file-input" accept="image/*" class="hidden" onchange="handleScanFileUpload(this.files[0])">
+          <input type="file" id="scan-native-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleScanFileUpload(this.files[0])">
+        </label>
       </div>
     </div>
+
+    <!-- 2. Tampilan Kamera Aktif (Tombol Jepret Langsung Menempel di Bawah Layar Kamera) -->
+    <div id="scan-video-wrap" class="hidden relative bg-black flex flex-col items-center justify-center">
+      <video id="scan-video" class="w-full max-h-[60vh] object-contain bg-black" autoplay playsinline></video>
+      <div class="w-full px-5 py-4 bg-gradient-to-t from-black/95 via-black/80 to-transparent flex items-center justify-around">
+        <button type="button" onclick="stopScanCamera(true)" class="px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="x" class="w-4 h-4"></i> Batal
+        </button>
+        <button type="button" onclick="captureScanPhoto()" aria-label="Jepret Foto" class="w-16 h-16 rounded-full bg-white p-1 shadow-xl shadow-black/50 active:scale-90 transition-transform flex items-center justify-center">
+          <span class="w-full h-full rounded-full border-4 border-slate-900 bg-white flex items-center justify-center">
+            <i data-lucide="camera" class="w-6 h-6 text-slate-900"></i>
+          </span>
+        </button>
+        <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="image-plus" class="w-4 h-4"></i> Galeri
+          <input type="file" id="scan-file-input-side" accept="image/*" class="hidden" onchange="handleScanFileUpload(this.files[0])">
+        </label>
+      </div>
+      <p class="pb-2.5 text-[11px] text-slate-300 text-center">Tekan tombol bulat putih di tengah untuk menjepret</p>
+    </div>
+
+    <!-- 3. Tampilan Potong / Rapikan (Tombol Langsung di Bawah Gambar) -->
+    <div id="scan-crop-container" class="hidden w-full flex flex-col">
+      <div class="p-3 bg-slate-950 flex items-center justify-center max-h-[55vh] overflow-hidden">
+        <img id="scan-image-source" class="max-h-[52vh] max-w-full block" alt="Dokumen">
+      </div>
+      <div id="scan-crop-panel" class="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        <p class="text-xs text-center text-slate-500 dark:text-slate-400">Geser sudut kotak jika perlu memotong bagian pinggir dokumen.</p>
+        <div class="grid grid-cols-3 gap-2.5">
+          <button type="button" onclick="cancelScanToPlaceholder()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="x" class="w-4 h-4"></i> Batal
+          </button>
+          <button type="button" onclick="rotateScanCropper()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="rotate-cw" class="w-4 h-4"></i> Putar
+          </button>
+          <button type="button" onclick="applyScanCrop()" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md">
+            <i data-lucide="check" class="w-4 h-4"></i> Lanjut
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Tampilan Hasil & Simpan (Tombol Filter & Simpan Langsung Terlihat) -->
+    <div id="scan-result-stage" class="hidden w-full flex flex-col">
+      <div class="p-3 bg-slate-950 flex flex-col items-center gap-2">
+        <canvas id="scan-canvas-result" class="max-h-[48vh] max-w-full rounded-lg shadow-xl bg-white"></canvas>
+      </div>
+      <div id="scan-filter-panel" class="p-4 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 space-y-3.5">
+        <!-- Pilihan Warna Sederhana -->
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setScanFilter('magic')" id="scan-flt-magic" class="scan-flt-btn py-2 px-2 rounded-xl text-xs font-bold border-2 transition-all">Jelas (Otomatis)</button>
+          <button type="button" onclick="setScanFilter('bw')" id="scan-flt-bw" class="scan-flt-btn py-2 px-2 rounded-xl text-xs font-bold border-2 transition-all">Hitam Putih</button>
+          <button type="button" onclick="setScanFilter('original')" id="scan-flt-original" class="scan-flt-btn py-2 px-2 rounded-xl text-xs font-bold border-2 transition-all">Asli</button>
+        </div>
+
+        <!-- Tombol Aksi Utama -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button type="button" onclick="addCurrentScanToPages()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Simpan ke Daftar Halaman
+          </button>
+        </div>
+
+        <!-- Aksi Kecil Sekunder -->
+        <div class="flex items-center justify-between text-xs pt-0.5">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="rotateScanResult(90)" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Putar</button>
+            <button type="button" onclick="resetScanToCrop()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold flex items-center gap-1"><i data-lucide="crop" class="w-3.5 h-3.5"></i> Potong Ulang</button>
+          </div>
+          <button type="button" onclick="cancelScanToPlaceholder()" class="text-rose-500 font-semibold hover:underline">Buang</button>
+        </div>
+
+        <!-- Pengaturan Lanjutan (Disembunyikan agar tidak membingungkan orang awam) -->
+        <details class="pt-1 border-t border-slate-100 dark:border-slate-800">
+          <summary class="text-xs font-medium text-slate-500 dark:text-slate-400 cursor-pointer select-none py-1">Atur kecerahan & kontras (opsional)</summary>
+          <div class="space-y-2.5 pt-2">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-500">Kecerahan</span>
+                <span id="scan-bright-val" class="font-bold text-amber-500">12</span>
+              </div>
+              <input type="range" id="scan-bright-range" min="-50" max="50" value="12" oninput="updateScanAdjustments()" class="w-full">
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-slate-500">Kontras</span>
+                <span id="scan-contrast-val" class="font-bold text-amber-500">28</span>
+              </div>
+              <input type="range" id="scan-contrast-range" min="-50" max="80" value="28" oninput="updateScanAdjustments()" class="w-full">
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Elemen dummy tersembunyi agar kompatibilitas JS aman -->
+    <div id="scan-cam-controls" class="hidden"></div>
+    <span id="scan-detect-text" class="hidden"></span>
   </div>
 
-  <!-- Daftar File Hasil Scan -->
-  <div id="scan-pages-wrapper" class="hidden space-y-3">
+  <!-- Daftar Halaman Hasil Scan -->
+  <div id="scan-pages-wrapper" class="hidden max-w-2xl mx-auto space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="files" class="w-4 h-4 text-amber-500"></i> Daftar File Hasil Scan (<span id="scan-pages-count">0</span>)</h3>
+      <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="files" class="w-4 h-4 text-amber-500"></i> Halaman Tersimpan (<span id="scan-pages-count">0</span>)</h3>
       <div class="flex items-center gap-2 text-xs">
-        <button type="button" onclick="toggleSelectAllScannedPages(true)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium">Centang Semua</button>
-        <button type="button" onclick="toggleSelectAllScannedPages(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium">Batal Centang</button>
+        <button type="button" onclick="toggleSelectAllScannedPages(true)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium">Pilih Semua</button>
+        <button type="button" onclick="toggleSelectAllScannedPages(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-medium">Batal</button>
       </div>
     </div>
     <div id="scan-pages-list" class="space-y-2.5"></div>
   </div>
 
   <!-- Sticky Action Bar Scan -->
-  <div id="scan-sticky-bar" class="hidden sticky bottom-20 md:bottom-4 z-20 p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 glass-panel border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
-    <div class="flex flex-wrap items-center gap-3 text-sm">
-      <span class="px-3 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 font-semibold" id="scan-bar-count">0 File Dicentang</span>
-      <span class="text-slate-500 dark:text-slate-400 text-xs" id="scan-bar-info">Centang file di atas untuk digabung menjadi 1 PDF</span>
+  <div id="scan-sticky-bar" class="hidden sticky bottom-20 md:bottom-4 z-20 max-w-2xl mx-auto p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-panel border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-3 text-sm">
+      <span class="px-3 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 font-semibold" id="scan-bar-count">0 Halaman Siap</span>
     </div>
-    <button onclick="openNamingModal('scan')" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Gabung & Unduh PDF</button>
+    <button onclick="openNamingModal('scan')" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2"><i data-lucide="download" class="w-4 h-4"></i> Unduh PDF</button>
+  </div>
+</section>
+
+<!-- WORD <-> PDF CONVERTER -->
+<section id="view-word" class="hidden space-y-6">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <h2 class="text-2xl font-bold tracking-tight">Word ⇄ PDF Converter</h2>
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/20">100% Lokal di Browser</span>
+      </div>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Ubah dokumen <strong>Word (.docx)</strong> menjadi <strong>PDF</strong> atau ekstrak teks <strong>PDF</strong> menjadi file <strong>Word (.docx)</strong>.</p>
+    </div>
+    <button id="word-reset-btn" onclick="resetWordView()" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-200/70 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 items-center gap-1.5 w-fit"><i data-lucide="refresh-cw" class="w-4 h-4"></i> Ganti File</button>
+  </div>
+
+  <!-- Pilihan Arah Konversi -->
+  <div class="max-w-2xl mx-auto p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/60 dark:border-slate-700/60 grid grid-cols-2 gap-1.5">
+    <button type="button" onclick="setWordSubMode('w2p')" id="word-sub-w2p" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm">
+      <i data-lucide="file-text" class="w-4 h-4"></i> Word ke PDF
+    </button>
+    <button type="button" onclick="setWordSubMode('p2w')" id="word-sub-p2w" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 text-slate-600 dark:text-slate-400">
+      <i data-lucide="arrow-left-right" class="w-4 h-4"></i> PDF ke Word
+    </button>
+  </div>
+
+  <!-- Dropzone Word -> PDF -->
+  <div id="word-dropzone-w2p" class="max-w-2xl mx-auto group border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 rounded-2xl p-10 text-center transition-all bg-white/50 dark:bg-slate-900/40 cursor-pointer"
+       onclick="document.getElementById('word-file-input-w2p').click()" ondragover="handleDragOver(event,this)" ondragleave="handleDragLeave(event,this)" ondrop="handleDrop(event,this,'word')">
+    <input type="file" id="word-file-input-w2p" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" onchange="handleWordUpload(this.files[0], 'w2p')">
+    <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i data-lucide="file-text" class="w-7 h-7"></i></div>
+    <h3 class="text-base font-semibold">Pilih file Word (.docx)</h3>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-sm mx-auto">Dokumen akan dibaca dan ditampilkan pratinjaunya sebelum diubah menjadi PDF. Mendukung format teks, heading, daftar, dan tabel dasar.</p>
+    <span class="inline-flex items-center gap-1.5 mt-5 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-semibold shadow-md shadow-blue-500/25"><i data-lucide="folder-open" class="w-4 h-4"></i> Pilih File .docx</span>
+  </div>
+
+  <!-- Dropzone PDF -> Word -->
+  <div id="word-dropzone-p2w" class="hidden max-w-2xl mx-auto group border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-10 text-center transition-all bg-white/50 dark:bg-slate-900/40 cursor-pointer"
+       onclick="document.getElementById('word-file-input-p2w').click()" ondragover="handleDragOver(event,this)" ondragleave="handleDragLeave(event,this)" ondrop="handleDrop(event,this,'word')">
+    <input type="file" id="word-file-input-p2w" accept="application/pdf" class="hidden" onchange="handleWordUpload(this.files[0], 'p2w')">
+    <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><i data-lucide="arrow-left-right" class="w-7 h-7"></i></div>
+    <h3 class="text-base font-semibold">Pilih file PDF untuk diubah ke Word</h3>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-sm mx-auto">Teks dari setiap halaman PDF akan diekstrak menjadi file Word (.docx) yang bisa diedit. Paling cocok untuk PDF berbasis teks.</p>
+    <span class="inline-flex items-center gap-1.5 mt-5 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-md shadow-indigo-500/25"><i data-lucide="folder-open" class="w-4 h-4"></i> Pilih File PDF</span>
+  </div>
+
+  <!-- Workspace Pratinjau & Konversi -->
+  <div id="word-workspace" class="hidden max-w-3xl mx-auto space-y-4">
+    <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-sm font-bold truncate" id="word-file-name">dokumen.docx</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400" id="word-file-meta">Siap dikonversi</p>
+      </div>
+      <span id="word-mode-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 w-fit">Word → PDF</span>
+    </div>
+
+    <!-- Area Pratinjau Konten -->
+    <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+        <span class="font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5"></i> Pratinjau Isi Dokumen</span>
+        <span class="text-slate-400" id="word-preview-note">Dapat diubah sebelum diekspor</span>
+      </div>
+      <div id="word-preview-box" class="p-6 max-h-[55vh] overflow-y-auto bg-slate-50 dark:bg-slate-950/50">
+        <div id="word-preview-content" class="bg-white text-slate-900 rounded-xl shadow-sm p-6 sm:p-8 mx-auto max-w-[794px] text-sm leading-relaxed space-y-3 [&_h1]:text-xl [&_h1]:font-bold [&_h2]:text-lg [&_h2]:font-bold [&_h3]:text-base [&_h3]:font-semibold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:border-slate-300 [&_td]:p-2 [&_th]:border [&_th]:border-slate-300 [&_th]:p-2 [&_th]:bg-slate-100 [&_img]:max-w-full [&_img]:h-auto"></div>
+      </div>
+    </div>
+
+    <!-- Sticky Action Bar -->
+    <div class="sticky bottom-20 md:bottom-4 z-20 p-4 rounded-2xl bg-white/95 dark:bg-slate-900/95 glass-panel border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-xs text-slate-500 dark:text-slate-400" id="word-action-hint">Klik tombol di samping untuk mengunduh hasil konversi.</div>
+      <button type="button" onclick="openNamingModal('word')" id="word-convert-btn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2">
+        <i data-lucide="download" class="w-4 h-4"></i> Konversi & Unduh
+      </button>
+    </div>
   </div>
 </section>
 </main>
 
 <!-- MOBILE BOTTOM NAVIGATION BAR -->
 <nav style="padding-bottom: env(safe-area-inset-bottom, 0px);" class="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 glass-panel px-2 pt-1.5 pb-1.5 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.3)]">
-  <div class="grid grid-cols-5 gap-1">
+  <div class="grid grid-cols-6 gap-0.5">
     <button onclick="switchMode('merge')" id="tab-merge-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="merge" class="w-5 h-5"></i> Gabung</button>
     <button onclick="switchMode('split')" id="tab-split-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="scissors" class="w-5 h-5"></i> Pisah</button>
     <button onclick="switchMode('compress')" id="tab-compress-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="minimize-2" class="w-5 h-5"></i> Kompres</button>
     <button onclick="switchMode('image')" id="tab-image-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="image" class="w-5 h-5"></i> Foto</button>
     <button onclick="switchMode('scan')" id="tab-scan-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="scan-line" class="w-5 h-5"></i> Pindai</button>
+    <button onclick="switchMode('word')" id="tab-word-mobile" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all"><i data-lucide="file-text" class="w-5 h-5"></i> Word</button>
   </div>
 </nav>
 
@@ -776,6 +871,8 @@ const ICON_PATHS = {
   'files': '<path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/>',
   'eye': '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    'file-text': '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>',
+  'arrow-left-right': '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
   'file-signature': '<path d="M20 19.5v.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8.5L18 5.5"/><path d="M8 18h1"/><path d="M18.42 9.61a2.1 2.1 0 1 1 2.97 2.97L16.95 17 13 18l.99-3.95 4.43-4.44Z"/>'
 };
 
@@ -831,7 +928,7 @@ function formatBytes(b) {
 }
 function uid() { return 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2,7); }
 function baseName(n) { return n.replace(/\.pdf$/i, ''); }
-function sanitizeName(n) { return (n || '').replace(/[\\/:*?"<>|]+/g, '_').replace(/\.(pdf|zip)$/i, '').trim(); }
+function sanitizeName(n) { return (n || '').replace(/[\\/:*?"<>|]+/g, '_').replace(/\.(pdf|zip|docx)$/i, '').trim(); }
 function showLoading(t, sub) { $('loading-text').textContent = t || 'Memproses...'; $('loading-subtext').textContent = sub || ''; $('loading-overlay').classList.remove('hidden'); $('loading-overlay').classList.add('flex'); }
 function hideLoading() { $('loading-overlay').classList.add('hidden'); $('loading-overlay').classList.remove('flex'); }
 function tick() { return new Promise(r => setTimeout(r, 0)); }
@@ -883,7 +980,7 @@ function switchMode(mode) {
   currentMode = mode;
   const on = ['bg-white','dark:bg-slate-700','text-indigo-600','dark:text-indigo-400','shadow-sm'];
   const off = ['text-slate-600','dark:text-slate-400'];
-  ['merge','split','compress','image','scan'].forEach(k => {
+  ['merge','split','compress','image','scan','word'].forEach(k => {
     const active = k === mode;
     $('view-' + k).classList.toggle('hidden', !active);
     ['tab-' + k, 'tab-' + k + '-mobile'].forEach(id => {
@@ -904,6 +1001,7 @@ function handleDrop(e, el, mode) {
   else if (mode === 'split') handleSplitUpload(files[0]);
   else if (mode === 'compress') handleCompressUpload(files);
   else if (mode === 'scan') handleScanFileUpload(files[0]);
+  else if (mode === 'word') handleWordUpload(files[0], wordSubMode);
   else handleImageUpload(files);
 }
 const isPdf = f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf');
@@ -1638,6 +1736,17 @@ function openNamingModal(action) {
     if (!checked.length) return showToast('Centang minimal 1 file hasil scan terlebih dahulu.', 'error');
     name = 'Scan_Dokumen_' + new Date().toISOString().slice(0, 10);
     text = `Menggabungkan ${checked.length} file hasil pindaian yang dicentang menjadi 1 dokumen PDF.`;
+  } else if (action === 'word') {
+    if (!wordSourceFile) return showToast('Pilih file terlebih dahulu.', 'error');
+    if (wordSubMode === 'w2p') {
+      ext = '.pdf';
+      name = wordSourceFile.name.replace(/\.docx$/i, '') + '_converted';
+      text = 'Mengubah dokumen Word (.docx) menjadi file PDF.';
+    } else {
+      ext = '.docx';
+      name = wordSourceFile.name.replace(/\.pdf$/i, '') + '_converted';
+      text = 'Mengubah teks PDF menjadi dokumen Word (.docx).';
+    }
   } else {
     const done = imageFiles.filter(f => f.outputBlob);
     if (!done.length) return showToast('Klik "Proses Foto" terlebih dahulu.', 'error');
@@ -1716,6 +1825,35 @@ async function executeProcessAndDownload() {
         await tick();
       }
       blob = new Blob([await out.save()], { type: 'application/pdf' });
+    } else if (action === 'word') {
+      if (wordSubMode === 'w2p') {
+        $('loading-subtext').textContent = 'Merender dokumen Word ke PDF...';
+        const el = $('word-preview-content');
+        blob = await html2pdf().set({
+          margin: [12, 12, 12, 12],
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(el).outputPdf('blob');
+      } else {
+        $('loading-subtext').textContent = 'Membuat file Word (.docx)...';
+        const docxLib = window.docx;
+        const children = [];
+        wordExtractedPages.forEach((pg, idx) => {
+          if (idx > 0) {
+            children.push(new docxLib.Paragraph({ children: [new docxLib.PageBreak()] }));
+          }
+          const lines = pg.lines.length ? pg.lines : [''];
+          lines.forEach(line => {
+            children.push(new docxLib.Paragraph({
+              children: [new docxLib.TextRun({ text: line, size: 22, font: 'Calibri' })],
+              spacing: { after: 120 }
+            }));
+          });
+        });
+        const doc = new docxLib.Document({ sections: [{ properties: {}, children }] });
+        blob = await docxLib.Packer.toBlob(doc);
+      }
     } else {
       const done = imageFiles.filter(f => f.outputBlob);
       const imgExt = getImageExt(imageOutputFormat);
@@ -1748,8 +1886,8 @@ function renderHistory() {
   const badge = $('history-badge');
   badge.textContent = historyItems.length;
   badge.classList.toggle('hidden', !historyItems.length);
-  const icons = { merge: 'merge', split: 'scissors', compress: 'minimize-2', image: 'image', scan: 'scan-line' };
-  const labels = { merge: 'Merge', split: 'Split', compress: 'Compress', image: 'Foto', scan: 'Scan PDF' };
+  const icons = { merge: 'merge', split: 'scissors', compress: 'minimize-2', image: 'image', scan: 'scan-line', word: 'file-text' };
+  const labels = { merge: 'Merge', split: 'Split', compress: 'Compress', image: 'Foto', scan: 'Scan PDF', word: 'Word ⇄ PDF' };
   $('history-list').innerHTML = historyItems.length ? historyItems.map(h => `
     <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
       <div class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center"><i data-lucide="${icons[h.type]}" class="w-4 h-4"></i></div>
@@ -2220,14 +2358,28 @@ let scanCounter = 1;
 
 function showScanWorkspaceView(view) {
   $('scan-placeholder').classList.toggle('hidden', view !== 'placeholder');
-  $('scan-video').classList.toggle('hidden', view !== 'video');
+  const videoWrap = $('scan-video-wrap');
+  if (videoWrap) videoWrap.classList.toggle('hidden', view !== 'video');
   $('scan-crop-container').classList.toggle('hidden', view !== 'crop');
   $('scan-result-stage').classList.toggle('hidden', view !== 'result');
 
-  $('scan-cam-controls').classList.toggle('hidden', view !== 'video');
-  $('scan-crop-panel').classList.toggle('hidden', view !== 'crop');
-  $('scan-filter-panel').classList.toggle('hidden', view !== 'result');
+  const s1 = $('scan-step-1'), s2 = $('scan-step-2'), s3 = $('scan-step-3');
+  const actCls = 'px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400';
+  const idleCls = 'px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800';
+  if (s1 && s2 && s3) {
+    s1.className = (view === 'placeholder' || view === 'video') ? actCls : idleCls;
+    s2.className = (view === 'crop') ? actCls : idleCls;
+    s3.className = (view === 'result') ? actCls : idleCls;
+  }
   refreshIcons();
+}
+
+function cancelScanToPlaceholder() {
+  stopScanCamera(false);
+  if (scanCropper) { scanCropper.destroy(); scanCropper = null; }
+  scanCroppedImageData = null;
+  scanRawSourceDataUrl = null;
+  showScanWorkspaceView('placeholder');
 }
 
 async function startScanCamera() {
@@ -2373,7 +2525,7 @@ function applyScanCrop() {
 
 function setScanFilter(flt) {
   scanCurrentFilter = flt;
-  ['magic', 'bw', 'gray', 'original'].forEach(k => {
+  ['magic', 'bw', 'original'].forEach(k => {
     const btn = $('scan-flt-' + k);
     if (!btn) return;
     const active = k === flt;
@@ -2534,6 +2686,120 @@ function removeScannedPage(id) {
 function clearScannedPages() {
   scannedPages = [];
   renderScannedPages();
+}
+
+
+// ================= WORD <-> PDF CONVERTER =================
+let wordSubMode = 'w2p';
+let wordSourceFile = null;
+let wordExtractedPages = [];
+
+function setWordSubMode(mode) {
+  wordSubMode = mode;
+  const isW2P = mode === 'w2p';
+  const act = ['bg-white', 'dark:bg-slate-700', 'shadow-sm'];
+  const w2pBtn = $('word-sub-w2p'), p2wBtn = $('word-sub-p2w');
+  if (w2pBtn && p2wBtn) {
+    w2pBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ' + (isW2P ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-600 dark:text-slate-400');
+    p2wBtn.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 ' + (!isW2P ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-600 dark:text-slate-400');
+  }
+  resetWordView();
+}
+
+function resetWordView() {
+  wordSourceFile = null;
+  wordExtractedPages = [];
+  const isW2P = wordSubMode === 'w2p';
+  $('word-dropzone-w2p').classList.toggle('hidden', !isW2P);
+  $('word-dropzone-p2w').classList.toggle('hidden', isW2P);
+  $('word-workspace').classList.add('hidden');
+  $('word-reset-btn').classList.add('hidden');
+  $('word-reset-btn').classList.remove('flex');
+  $('word-preview-content').innerHTML = '';
+  if ($('word-file-input-w2p')) $('word-file-input-w2p').value = '';
+  if ($('word-file-input-p2w')) $('word-file-input-p2w').value = '';
+}
+
+async function handleWordUpload(file, mode) {
+  if (!file) return;
+  if (mode === 'w2p') {
+    if (!/\.docx$/i.test(file.name)) return showToast('Harap pilih file Word berformat .docx', 'error');
+    if (typeof mammoth === 'undefined') return showToast('Pustaka konversi Word belum termuat. Periksa koneksi internet.', 'error');
+    showLoading('Membaca dokumen Word...');
+    try {
+      const buf = await file.arrayBuffer();
+      const result = await mammoth.convertToHtml({ arrayBuffer: buf });
+      wordSourceFile = file;
+      wordExtractedPages = [];
+      $('word-preview-content').innerHTML = result.value || '<p class="text-slate-400 italic">Dokumen kosong.</p>';
+      $('word-file-name').textContent = file.name;
+      $('word-file-meta').textContent = `${formatBytes(file.size)} · Siap diubah menjadi PDF`;
+      $('word-mode-badge').textContent = 'Word → PDF';
+      $('word-mode-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 w-fit';
+      $('word-convert-btn').className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2';
+      $('word-preview-note').textContent = 'Pratinjau dokumen Word (.docx)';
+      $('word-action-hint').textContent = 'Siap diunduh sebagai file PDF.';
+      $('word-dropzone-w2p').classList.add('hidden');
+      $('word-dropzone-p2w').classList.add('hidden');
+      $('word-workspace').classList.remove('hidden');
+      $('word-reset-btn').classList.remove('hidden');
+      $('word-reset-btn').classList.add('flex');
+      showToast('Dokumen Word berhasil dimuat!', 'success');
+    } catch (err) {
+      console.error(err);
+      showToast('Gagal membaca file .docx: ' + (err.message || ''), 'error');
+    } finally {
+      hideLoading();
+    }
+  } else {
+    if (!isPdf(file)) return showToast('Harap pilih file berformat PDF.', 'error');
+    showLoading('Mengekstrak teks dari PDF...');
+    try {
+      const buf = await file.arrayBuffer();
+      const proxy = await createPdfDocProxy(buf);
+      wordExtractedPages = [];
+      let previewHtml = '';
+      for (let i = 1; i <= proxy.numPages; i++) {
+        $('loading-subtext').textContent = `Halaman ${i} / ${proxy.numPages}`;
+        const page = await proxy.getPage(i);
+        const tc = await page.getTextContent();
+        const lineMap = new Map();
+        for (const item of tc.items) {
+          const y = Math.round(item.transform[5] / 4) * 4;
+          if (!lineMap.has(y)) lineMap.set(y, []);
+          lineMap.get(y).push(item.str);
+        }
+        const sortedYs = Array.from(lineMap.keys()).sort((a, b) => b - a);
+        const lines = sortedYs.map(y => lineMap.get(y).join(' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+        wordExtractedPages.push({ pageNum: i, lines });
+        previewHtml += `<div class="mb-4 pb-3 border-b border-slate-200 last:border-0"><p class="text-[11px] font-bold text-indigo-600 mb-1.5">Halaman ${i}</p>` +
+          (lines.length ? lines.map(l => `<p class="mb-1 text-slate-800">${esc(l)}</p>`).join('') : '<p class="text-slate-400 italic text-xs">(Tidak ada teks yang dapat diekstrak pada halaman ini)</p>') +
+          `</div>`;
+        page.cleanup();
+      }
+      await proxy.destroy();
+      wordSourceFile = file;
+      $('word-preview-content').innerHTML = previewHtml;
+      $('word-file-name').textContent = file.name;
+      $('word-file-meta').textContent = `${proxy.numPages} Hal · ${formatBytes(file.size)} · Siap diubah ke Word (.docx)`;
+      $('word-mode-badge').textContent = 'PDF → Word';
+      $('word-mode-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 w-fit';
+      $('word-convert-btn').className = 'w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-lg shadow-indigo-500/30 flex items-center justify-center gap-2';
+      $('word-preview-note').textContent = 'Hasil ekstraksi teks PDF';
+      $('word-action-hint').textContent = 'Siap diunduh sebagai file Word (.docx).';
+      $('word-dropzone-w2p').classList.add('hidden');
+      $('word-dropzone-p2w').classList.add('hidden');
+      $('word-workspace').classList.remove('hidden');
+      $('word-reset-btn').classList.remove('hidden');
+      $('word-reset-btn').classList.add('flex');
+      showToast('Teks PDF berhasil diekstrak!', 'success');
+    } catch (err) {
+      console.error(err);
+      showToast('Gagal membaca PDF: ' + (err.message || ''), 'error');
+    } finally {
+      hideLoading();
+    }
+  }
 }
 
 </script>
